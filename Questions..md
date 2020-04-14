@@ -101,3 +101,4 @@ will return me a lot of data about the breweries in New York, and I was looking 
 3. Why there are no comments, is it possible to use sorting in search queries?
 
 
+P.S. Other questions have not yet been formulated and they mainly relate to test data and API requirements.
