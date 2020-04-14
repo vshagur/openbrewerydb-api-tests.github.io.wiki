@@ -17,25 +17,87 @@ While working on tests and analyzing test results, I had questions. I would like
 Such a standard will make it possible to have one more plus, by searching for the word "branch" it will be possible to get the names of breweries that have several branches.
 8. Why do some values ​​of the "phone" field have a number of digits not equal to the standard 9-10?
 
-Вопросы бизнес-логики апи.
-1. Почему сортировка работает не верно при передаче ключа "+"? Например:
-2. Почему значения полей "id", "latitude" и "longitude" сортируются не как числа, а как строки. Например:
-3  Почему данные изменяются при добавлении ключа сортировки? Например:
+### Questions on api business logic.
 
-2. поиск
-3. фильтрация - 
-4. Почему при не валидных запросах по id сервер возвращает страницу "заглушку"? Такое поведение наблюдается и при передаче %20 (пробел). Клиент не будет уверен в результатах такого запроса, ведь не понятно, как определить получен результат запроса или "заглушка". Идеальным было бы сообщение о не валидности запроса, или  хотя бы пустой список.
-5. Почему не сделать фильтрацию по количеству элементов на странице параметром запроса, таким же как в случае с сортировкой. В текущей реализации выдаются только одни и те же данные (опять "заглушка") только с ограничением количества элементов. Не могу понять для чего сделан этот функционал тогда.
+1. Why sorting does not work correctly when passing the "+" key? For instance:
+
+```
+https://api.openbrewerydb.org/breweries?by_type=planning&sort=+name
+```
+
+returns the names of the breweries in this order -
+
+```
+['Whistleing Springs Brewing Company / Dark Hills Brewery',
+ 'Brewery in Planning - Los Angeles',
+ 'Brewery in Planning - San Diego',
+ "Devil's Potion Brewing Company LLC",
+ 'Border X',
+ 'Dodgeton Creek Brewing Co.',
+ 'The Porch Brewing',
+ 'Brewery In Planning- Mission Viejo',
+ 'Double Peak Brewing Company',
+ 'Falls Canyon Brewing Co.',
+ 'Altered Code Brewing',
+ 'Hello Brew Co.',
+ 'Brewery In Planning - CO',
+ 'Iron Mule Brewery',
+ 'Avant Garde Beer',
+ 'Brewery in Planning - Commerce City',
+ 'LUKI Brewery',
+ 'The Barn Brewery',
+ 'Blackrock Beer Co',
+ 'Tox Brewing Company']
+```
+
+2. Why does the default sort (unsigned before the key value) return correctly sorted data, but this case is not described in the documentation? You can completely abandon the key "+". Leave only two options “-” and unsigned and make changes to the documentation. Fewer options - less confusion.
+
+3. Why are empty values taken into account when sorting? For example, the request:
+
+```
+https://api.openbrewerydb.org/breweries?by_type=large&sort=-latitude
+```
+
+returns data in which all values in the "latitude" field are empty (if you change the sign, the data appears).
+
+4. Why does sorting not work in a natural way for the client? [Details.] (Https://github.com/chrisjm/openbrewerydb-rails-api/issues/43) I can assume that the api operation logic is such, first we sort all the data in the database by the field given in the request, then select 20. If so, then the sorting operation is not efficient. 20 items sorted faster than 8,000 sorted each time.
+
+5. Why does the server return a stub page for invalid requests by id? This behavior is also observed with the transmission of %20 (space). The client will not be sure of the results of such a request, because it is not clear how to determine the result of the request or "stub". An ideal message would be that the request was not valid, or at least an empty list.
+
+6. Why not filter by the number of elements on the page with the query parameter, the same as in the case of sorting? In the current implementation, only the same data is issued only with a limit on the number of elements (again, a “stub” with only the maximum allowable size of 50 elements). I can’t understand why this functionality was made then.
+
+7. Why is elasticsearch used for search? Request:
+
+```
+https://api.openbrewerydb.org/breweries/search?query=diving
+```
+
+will return 20 elements and only one of them has matches.
+
+This is especially true for filtering queries. After all, we, as a rule, know exactly the value of the filter by which we filter. After all, another api functionality is used for search - search and completion. Another nuance:
+
+```
+https://api.openbrewerydb.org/breweries?by_city=york
+```
+
+will return me a lot of data about the breweries in New York, and I was looking for exactly York. Therefore, I want exact matches to be displayed first (what to do, I'm a meticulous client :))
 
 
-Вопросы содержания тестовых данных и поддержки тестов.
-1. как часто проводить обновления результатов тестовых данных (по расписанию или уведомлению на почту)?
-2. Чтение сообщений об ошибках в отчетах не вызывает проблем? Может нужно добавить подробностей?
-3. как обрабатывать случай ...
+### Questions about test data content and test support.
 
-Вопросы документации к апи.
-1.нет про ограничения количества элементов 
-2.нет про принцип сортировки
-3.
+1. How often do I need to update the results of test data (according to a schedule or notification by mail) so that you always have the latest data? Or will you test api yourself?
+
+2. Does reading error messages in reports not cause problems? May need to add details?
+
+3. Why does the server respond correctly when changing the request format?
+
+
+### Questions on the documentation for api.
+
+1. Why are there no comments about limiting the number of elements in the answer?
+
+2. Why are there no comments about the features of sorting?
+
+3. Why there are no comments, is it possible to use sorting in search queries?
 
 
