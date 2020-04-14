@@ -60,7 +60,7 @@ https://api.openbrewerydb.org/breweries?by_type=large&sort=-latitude
 
 returns data in which all values in the "latitude" field are empty (if you change the sign, the data appears).
 
-4. Why does sorting not work in a natural way for the client? [Details.] (Https://github.com/chrisjm/openbrewerydb-rails-api/issues/43) I can assume that the api operation logic is such, first we sort all the data in the database by the field given in the request, then select 20. If so, then the sorting operation is not efficient. 20 items sorted faster than 8,000 sorted each time.
+4. Why does sorting not work in a natural way for the client? [Details](Https://github.com/chrisjm/openbrewerydb-rails-api/issues/43). I can assume that the api operation logic is such, first we sort all the data in the database by the field given in the request, then select 20. If so, then the sorting operation is not efficient. 20 items sorted faster than 8,000 sorted each time.
 
 5. Why does the server return a stub page for invalid requests by id? This behavior is also observed with the transmission of %20 (space). The client will not be sure of the results of such a request, because it is not clear how to determine the result of the request or "stub". An ideal message would be that the request was not valid, or at least an empty list.
 
