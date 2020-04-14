@@ -91,14 +91,20 @@ will return me a lot of data about the breweries in New York, and I was looking 
 
 3. Why does the server respond correctly when changing the request format?
 
+4. There is a table on the test results page. Take a look. Can add more columns? If so, which ones?
+
+5. What test cases would you like to see more?
+
 
 ### Questions on the documentation for api.
+
 
 1. Why are there no comments about limiting the number of elements in the answer?
 
 2. Why are there no comments about the features of sorting?
 
 3. Why there are no comments, is it possible to use sorting in search queries?
+
 
 
 P.S. Other questions have not yet been formulated and they mainly relate to test data and API requirements.
